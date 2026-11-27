@@ -1,0 +1,29 @@
+{
+  "name": "futari-home",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:ui": "vite --host 127.0.0.1 --port 5187 --strictPort",
+    "dev:api": "wrangler dev --config wrangler.local.jsonc --ip 127.0.0.1 --port 8789",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "vite build",
+    "db:migrate:local": "wrangler d1 migrations apply futari-home-db --local --config wrangler.local.jsonc",
+    "db:migrate:remote": "wrangler d1 migrations apply futari-home-db --remote",
+    "deploy": "pnpm typecheck && pnpm build && wrangler deploy",
+    "backup": "wrangler d1 export futari-home-db --remote --output .local/backup.sql"
+  },
+  "dependencies": {
+    "react": "^19.3.0", "react-dom": "^19.3.0", "lucide-react": "^1.55.0",
+    "zod": "^4.6.5", "jose": "^6.1.0", "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261010.1", "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0", "@types/node": "^24.19.2", "@types/web-push": "^3.6.4",
+    "@vitejs/plugin-react": "^5.2.0", "typescript": "^5.9.3", "vite": "^7.3.7",
+    "vitest": "^4.1.12", "wrangler": "^4.150.0", "@playwright/test": "^1.64.0"
+  }
+}

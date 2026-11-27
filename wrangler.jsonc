@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Worker名。自分の環境に合わせて変更してよい。
+  "name": "futari-home",
+  "main": "src/server/index.ts",
+  "compatibility_date": "2026-10-16",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "futari-home-db",
+      // `wrangler d1 create futari-home-db` で発行された database_id に置き換えること。
+      "database_id": "YOUR-D1-DATABASE-ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "observability": { "enabled": false },
+  "vars": { "APP_NAME": "futari" }
+}
